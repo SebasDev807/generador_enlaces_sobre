@@ -13,13 +13,25 @@ document.addEventListener('DOMContentLoaded', () => {
         const invitado = document.getElementById('invitado').value.trim();
         const genero = document.getElementById('genero').value;
         const mesa = document.getElementById('mesa').value.trim();
+        const errorSpan = document.getElementById('invitado-error');
 
-        if (!invitado) return;
+        // Validación del nombre
+        const invitadoInput = document.getElementById('invitado');
+        if (!invitado) {
+            errorSpan.classList.add('visible');
+            invitadoInput.classList.add('error-field');
+            invitadoInput.focus();
+            return;
+        }
+        errorSpan.classList.remove('visible');
+        invitadoInput.classList.remove('error-field');
 
         // Construir URL con parámetros
         const params = new URLSearchParams();
         params.append('invitado', invitado);
         
+        // genero: si está vacío se omite (sin título), si tiene valor se envía
+        // FM se mapea a "Familia" en la invitación, el parámetro g=FM indica eso
         if (genero) {
             params.append('g', genero);
         }

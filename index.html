@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Generador de Enlaces - Vaneza & Edwin</title>
     <meta name="description" content="Generador de enlaces personalizados para invitaciones de boda.">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
     <div class="background-animation"></div>
-    
+
     <div class="container">
         <header>
             <h1>Vaneza & Edwin</h1>
@@ -20,16 +24,19 @@
         <form id="link-form" class="glass-panel">
             <div class="form-group">
                 <label for="invitado">Nombre del Invitado o Familia</label>
-                <input type="text" id="invitado" name="invitado" placeholder="Ej. Andrés Ordoñez" required>
+                <input type="text" id="invitado" name="invitado" placeholder="Ej. Andrés Ordoñez">
+                <span class="field-error" id="invitado-error">⚠ Este campo es obligatorio.</span>
             </div>
 
             <div class="form-group">
-                <label for="genero">Título / Género (Opcional)</label>
+                <label for="genero">Título / Género <span class="label-hint">(recomendado)</span></label>
                 <select id="genero" name="genero">
-                    <option value="">Ninguno (Ej. Familia)</option>
-                    <option value="M">Masculino (Sr.)</option>
-                    <option value="F">Femenino (Sra.)</option>
+                    <option value="sr" selected>Masculino — Sr.</option>
+                    <option value="sra">Femenino — Sra.</option>
+                    <option value="FM">Familia</option>
+
                 </select>
+                <span class="field-hint">Por defecto se usa <strong>Sr.</strong> si no se selecciona nada.</span>
             </div>
 
             <div class="form-group">
@@ -39,7 +46,11 @@
 
             <button type="submit" class="generate-btn">
                 <span>Generar y Copiar Enlace</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
             </button>
         </form>
     </div>
@@ -48,7 +59,11 @@
     <div id="toast" class="toast hidden">
         <div class="toast-content">
             <div class="toast-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
             </div>
             <div class="toast-message">
                 <h4>¡Enlace Copiado!</h4>
@@ -59,4 +74,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>
